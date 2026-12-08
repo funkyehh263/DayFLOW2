@@ -1,0 +1,261 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>DayFlow</title>
+<meta name="description" content="Your life is better in the flow.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<script>(function(){try{var s=JSON.parse(localStorage.getItem('dayflow.app.v3')||'{}'),t=s.theme||'system';if(t=='system')t=matchMedia('(prefers-color-scheme:dark)').matches?'dark':'light';document.documentElement.dataset.theme=t}catch(e){document.documentElement.dataset.theme='light'}})()</script>
+<style>
+:root{--bg:#F5F5F0;--bg2:#EEEEEB;--card:#FFFFFF;--bd:#E2E2DF;--tx:#292B30;--tx2:#777A80;--ac:#A5DFFF;--ac2:#65BDF5;--on:#292B30;color-scheme:light}
+:root[data-theme=dark]{--bg:#101010;--bg2:#151515;--card:#202020;--bd:#363633;--tx:#F4F3EF;--tx2:#929292;--ac:#A5DFFF;--ac2:#65BDF5;--on:#101010;color-scheme:dark}
+*{box-sizing:border-box}html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--tx);font:calc(14px*var(--fs,1))/1.5 'IBM Plex Sans',system-ui,sans-serif;display:flex;overflow:hidden;padding:env(safe-area-inset-top,0) 0 env(safe-area-inset-bottom,0)}
+h1,h2,h3,.logo{font-family:'Barlow Condensed',system-ui,sans-serif;letter-spacing:.04em}
+.sb{width:216px;background:var(--bg2);border-right:1px solid var(--bd);padding:14px 10px;display:flex;flex-direction:column;gap:2px;transition:width .2s;flex:none}
+body.col .sb{width:56px}body.col .lb{display:none}
+.logo{font-weight:700;letter-spacing:.14em;padding:6px 10px 14px;display:flex;justify-content:space-between;align-items:center}
+.nv{display:flex;gap:10px;align-items:center;padding:8px 10px;border-radius:8px;color:var(--tx2);background:none;border:0;font:inherit;cursor:pointer;text-align:left;width:100%;transition:background .15s,color .15s}
+.nv:hover{background:var(--card);color:var(--tx)}.nv:focus-visible,.ib:focus-visible,.chk:focus-visible{outline:2px solid var(--ac2);outline-offset:2px}.nv.on{background:var(--card);color:var(--tx);box-shadow:inset 2px 0 var(--ac2)}
+.ic{width:18px;height:18px;flex:none;display:inline-flex}.ic svg,.ib svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}.ib svg{display:block}.sp{flex:1}
+.mn{flex:1;display:flex;flex-direction:column;min-width:0}
+header{display:flex;gap:10px;align-items:center;padding:12px 20px;border-bottom:1px solid var(--bd);background:var(--bg2)}
+header h1{font-size:24px;margin:0;text-transform:uppercase;flex:none}
+#main{flex:1;overflow:auto;padding:20px}
+input,select,textarea,.btn{font:inherit;color:var(--tx);background:var(--card);border:1px solid var(--bd);border-radius:8px;padding:8px 10px;min-height:36px}
+input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid var(--ac2);outline-offset:1px}
+#gq{flex:1;min-width:0;max-width:360px;margin-left:auto}
+.btn{cursor:pointer;transition:border-color .15s}.btn:hover{border-color:var(--ac2);box-shadow:0 0 0 1px color-mix(in srgb,var(--ac2) 22%,transparent)}
+.btn.p,.tab.on{background:var(--ac);border-color:var(--ac2);color:var(--on)}
+.ib{background:none;border:0;color:var(--tx2);cursor:pointer;padding:6px;border-radius:6px;min-width:30px;min-height:30px;font:inherit}.ib:hover{color:var(--tx);background:var(--bg2)}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:12px;padding:16px;min-width:0}
+.card h3{margin:0 0 12px;font-size:18px;color:var(--tx2);font-weight:600}
+.g{display:grid;gap:14px;margin-bottom:14px}.g4{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(auto-fill,minmax(260px,1fr))}
+.big{font:500 30px 'IBM Plex Mono',monospace}.row{display:flex;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--bd)}.row:last-child{border:0}
+.gr{flex:1;min-width:0}small,.mt,.tag{font:400 11px 'IBM Plex Mono',monospace;color:var(--tx2)}.tag{padding:2px 8px;border:1px solid var(--bd);border-radius:99px}.dn{text-decoration:line-through;color:var(--tx2)}
+.chk{width:20px;height:20px;border-radius:50%;border:2px solid var(--bd);background:none;cursor:pointer;flex:none;padding:0}.chk.on{background:var(--ac2);border-color:var(--ac2)}
+.bar{height:6px;background:var(--bd);border-radius:9px;overflow:hidden}.bar i{display:block;height:100%;background:var(--ac2);transition:width .3s}
+.bars{display:flex;gap:8px;align-items:flex-end;height:110px}.bars div{flex:1;text-align:center}.bars b{display:block;background:var(--ac2);border-radius:4px 4px 0 0;min-height:2px}
+.tb{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;align-items:center}
+.cal{display:grid;grid-template-columns:repeat(7,1fr);gap:1px;background:var(--bd);border:1px solid var(--bd);border-radius:10px;overflow:hidden}
+.cal>*{background:var(--card);padding:4px;min-height:80px;min-width:0;overflow:hidden}.cal>.hd{min-height:0;text-align:center;color:var(--tx2);font-size:12px}
+.cd{cursor:pointer}.cd:hover{background:var(--bg2)}.cd.oth{opacity:.45}.cd.td b{background:var(--ac);border-radius:99px;padding:0 6px}
+.ch{display:block;font-size:11px;padding:1px 5px;margin-top:2px;border-radius:4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;background:var(--ac);color:var(--on)}
+#md{position:fixed;inset:0;background:#0008;display:flex;align-items:center;justify-content:center;padding:16px;z-index:9;opacity:0;visibility:hidden;transition:opacity .18s,visibility .18s}#md.on{opacity:1;visibility:visible}
+#md .card{width:100%;max-width:440px;max-height:90vh;overflow:auto}
+label{display:block;margin-bottom:10px;font-size:12px;color:var(--tx2)}label>*{display:block;width:100%;margin-top:4px}
+#ts{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--card);border:1px solid var(--ac2);padding:8px 16px;border-radius:99px;opacity:0;transition:opacity .2s;pointer-events:none;z-index:10}#ts.on{opacity:1}
+.ms{max-width:78%;padding:8px 12px;border-radius:12px;margin:6px 0;white-space:pre-wrap}.ms.u{background:var(--ac);color:var(--on);margin-left:auto}.ms.a{background:var(--bg2);border:1px solid var(--bd)}
+.empty{text-align:center;color:var(--tx2);padding:24px}.empty .btn{margin-top:10px}
+#ob{position:fixed;inset:0;z-index:8;display:none;overflow:auto;padding:16px;background:var(--bg)}#ob.on{display:block}
+.lp{max-width:1000px;margin:0 auto}.lpn{display:flex;justify-content:space-between;align-items:center;padding:8px 0}.lg{font:700 22px 'Barlow Condensed',sans-serif;letter-spacing:.2em}
+.hero{padding:9vh 0 7vh}.hero h2,.wz h2{font:600 clamp(52px,11vw,120px)/.94 'Barlow Condensed',sans-serif;text-transform:uppercase;margin:0 0 20px}.sub{max-width:520px;font-size:18px;color:var(--tx2);margin:0 0 24px}
+.cta{font-size:16px;padding:12px 22px}.lp section{padding:28px 0}.lp h3{font-size:22px}
+.wz{max-width:560px;margin:5vh auto}.wz h2{font-size:44px;margin:0 0 4px}
+details{border-bottom:1px solid var(--bd);padding:10px 0}summary{cursor:pointer}
+@media(max-width:860px){.g2{grid-template-columns:1fr}}
+@media(max-width:760px){.sb{width:52px}.lb{display:none}#main{padding:12px}.cal>*{min-height:52px}.ch{font-size:0;height:6px;padding:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style></head><body>
+<aside class="sb" aria-label="Sidebar"><div class="logo"><span class="lb">DAYFLOW</span><button class="ib" data-a="col" aria-label="Collapse sidebar" title="Collapse"></button></div><nav id="nav"></nav><div class="sp"></div><button class="nv" data-a="nav" data-p="settings" title="Settings"><span class="ic" id="sti"></span><span class="lb">Settings</span></button></aside>
+<div class="mn"><header><h1 id="pt"></h1><input id="gq" type="search" placeholder="Search tasks, projects, goals, notes, events" aria-label="Global search"><button class="btn p" data-a="quick">+ New</button></header><main id="main"></main></div>
+<div id="ob"></div><div id="md" role="dialog" aria-modal="true"></div><div id="ts" role="status"></div>
+<script>
+// Optional: fill in later to enable Supabase accounts. The anon key is public by design; never put a service-role key here.
+const CFG={SUPABASE_URL:'',SUPABASE_ANON_KEY:''};
+const K='dayflow.app.v3',$=s=>document.querySelector(s),uid=()=>Math.random().toString(36).slice(2,9);
+const f2=d=>d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+const iso=o=>{const d=new Date();d.setDate(d.getDate()+o);return f2(d)},TD=iso(0);
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const LISTS=['tasks','projects','goals','notes','events','chat','whiteboards'];
+function load(){let s=null;try{s=JSON.parse(localStorage.getItem(K))}catch(e){}if(!s||s.v!==3||typeof s!='object')s={v:3,theme:'system',col:0,fs:1,name:'',ob:0,prof:{}};LISTS.forEach(k=>{s[k]=(Array.isArray(s[k])?s[k]:[]).filter(x=>x&&typeof x=='object')});s.prof=s.prof||{};return s}
+let S=load();
+const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){toast('Could not save. Browser storage is unavailable.')}};
+const V={p:'overview',gq:'',tv:'open',tq:'',cal:new Date(),ob:S.ob?null:'land'};
+const IC={ov:"<rect x='3' y='3' width='7' height='9'/><rect x='14' y='3' width='7' height='5'/><rect x='14' y='12' width='7' height='9'/><rect x='3' y='16' width='7' height='5'/>",to:"<circle cx='12' cy='12' r='4'/><path d='M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4'/>",ta:"<path d='m9 11 3 3L22 4'/><path d='M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11'/>",ca:"<rect x='3' y='4' width='18' height='18' rx='2'/><path d='M16 2v4M8 2v4M3 10h18'/>",pr:"<path d='M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9L9.6 3.9A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13c0 1.1.9 2 2 2Z'/>",go:"<circle cx='12' cy='12' r='10'/><circle cx='12' cy='12' r='6'/><circle cx='12' cy='12' r='2'/>",kh:"<path d='M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z'/><path d='M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5'/>",an:"<path d='M3 3v18h18M18 17V9M13 17V5M8 17v-3'/>",jv:"<path d='M12 3l1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9z'/>",st:"<path d='M4 21v-7M4 10V3M12 21v-9M12 8V3M20 21v-5M20 12V3M1 14h6M9 8h6M17 16h6'/>",cl:"<path d='m11 17-5-5 5-5M18 17l-5-5 5-5'/>"};
+const ico=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${IC[k]||''}</svg>`;
+const N=[['overview','Overview','ov'],['today','Today','to'],['tasks','Tasks','ta'],['calendar','Calendar','ca'],['projects','Projects','pr'],['goals','Goals','go'],['notes','Knowledge Hub','kh'],['analytics','Analytics','an'],['whiteboards','Whiteboards','kh'],['focus','Focus Mode','to'],['jarvis','JARVIS','jv']];
+const FD={task:{c:'tasks',t:'Task',f:[['title','Title','text',1],['desc','Description','area'],['priority','Priority',['low','medium','high']],['due','Due date','date'],['project','Project','proj']]},
+project:{c:'projects',t:'Project',f:[['name','Name','text',1],['desc','Description','area'],['status','Status',['active','paused','done']],['deadline','Deadline','date']]},
+goal:{c:'goals',t:'Goal',f:[['title','Title','text',1],['desc','Description','area'],['deadline','Target date','date']]},
+event:{c:'events',t:'Event',f:[['title','Title','text',1],['date','Date','date',1],['time','Time','time']]},
+note:{c:'notes',t:'Note',f:[['title','Title','text',1],['body','Body','area'],['pin','Pinned',['no','yes']]]}};
+const DEF={task:{priority:'medium',due:TD,project:''},project:{status:'active'},goal:{},event:{date:TD},note:{pin:'no'}};
+const fmt=d=>d?new Date(d+'T00:00').toLocaleDateString(undefined,{month:'short',day:'numeric'}):'No date';
+const pn=id=>(S.projects.find(p=>p.id==id)||{}).name||'';
+const bar=v=>`<div class="bar" role="progressbar" aria-valuenow="${v}" aria-valuemin="0" aria-valuemax="100"><i style="width:${v}%"></i></div>`;
+const C=(h,b)=>`<section class="card"><h3>${h}</h3>${b}</section>`;
+const empty=(m,t)=>`<div class="empty">${m}${t?`<br><button class="btn p" data-a="new" data-t="${t}">Create ${FD[t].t.toLowerCase()}</button>`:''}</div>`;
+const toast=m=>{const t=$('#ts');t.textContent=m;t.className='on';clearTimeout(toast.h);toast.h=setTimeout(()=>t.className='',2000)};
+const open=()=>S.tasks.filter(t=>t.status!='done');
+const trow=t=>{const dn=t.status=='done';return`<div class="row"><button class="chk ${dn?'on':''}" data-a="tog" data-id="${t.id}" aria-label="Toggle ${esc(t.title)}"></button><div class="gr"><div class="${dn?'dn':''}">${esc(t.title)}</div><small>${esc(pn(t.project))}${t.project?' | ':''}${t.due&&t.due<TD&&!dn?'Overdue | ':''}${fmt(t.due)}</small></div><span class="tag">${t.priority}</span><button class="ib" data-a="edit" data-t="task" data-id="${t.id}">Edit</button><button class="ib" data-a="del" data-t="task" data-id="${t.id}">Delete</button></div>`};
+const evrow=e=>`<div class="row"><div class="gr" data-a="edit" data-t="event" data-id="${e.id}" style="cursor:pointer">${esc(e.title)}<br><small>${fmt(e.date)} ${e.time||''}</small></div></div>`;
+// Progress controls: exactly 1, 5, 10 and 20, up or down, clamped to 0-100.
+const pc=(t,id)=>`<div class="tb" style="margin:8px 0 0">${[1,5,10,20].map(n=>`<button class="btn" data-a="pg" data-t="${t}" data-id="${id}" data-v="-${n}" aria-label="Decrease by ${n} percent">-${n}%</button>`).join('')}${[1,5,10,20].map(n=>`<button class="btn" data-a="pg" data-t="${t}" data-id="${id}" data-v="${n}" aria-label="Increase by ${n} percent">+${n}%</button>`).join('')}</div>`;
+const prog=(t,x,title)=>`<div class="row" style="border:0;padding:0 0 6px"><div class="gr">${esc(title)}<br><small>${fmt(x.deadline)}</small></div><b class="mt">${x.progress||0}%</b></div>${bar(x.progress||0)}${pc(t,x.id)}<div class="tb" style="margin:0"><button class="btn" data-a="edit" data-t="${t}" data-id="${x.id}">Edit</button><button class="btn" data-a="del" data-t="${t}" data-id="${x.id}">Delete</button></div>`;
+const last7=()=>[6,5,4,3,2,1,0].map(o=>{const k=iso(-o);return{l:new Date(k+'T00:00').toLocaleDateString(undefined,{weekday:'short'}),n:S.tasks.filter(t=>t.doneOn==k).length}});
+const bars=()=>{const d=last7(),m=Math.max(1,...d.map(x=>x.n));return`<div class="bars">${d.map(x=>`<div><small>${x.n}</small><b style="height:${x.n/m*80}px"></b><small>${x.l}</small></div>`).join('')}</div>`};
+function taskList(){const q=V.tq.toLowerCase();let l=S.tasks.filter(t=>({open:t.status!='done',today:t.due==TD&&t.status!='done',up:t.due>TD&&t.status!='done',over:t.due&&t.due<TD&&t.status!='done',done:t.status=='done'})[V.tv]);if(q)l=l.filter(t=>(t.title+t.desc).toLowerCase().includes(q));l.sort((a,b)=>(a.due||'9').localeCompare(b.due||'9'));return l.length?l.map(trow).join(''):(S.tasks.length?empty('No tasks in this view.'):empty('You have no tasks yet.','task'))}
+const P={
+overview(){const tt=S.tasks.filter(t=>t.due==TD),dn=tt.filter(t=>t.status=='done').length,h=new Date().getHours(),pcn=tt.length?Math.round(dn/tt.length*100):0,ev=S.events.filter(e=>e.date>=TD).sort((a,b)=>(a.date+(a.time||'')).localeCompare(b.date+(b.time||'')));
+return`<div class="card" style="margin-bottom:14px"><div class="big">${h<12?'Good morning':h<18?'Good afternoon':'Good evening'}${S.name?', '+esc(S.name):''}</div><div class="mt" style="margin:4px 0 12px">${new Date().toLocaleDateString(undefined,{weekday:'long',month:'long',day:'numeric'})} | ${dn} of ${tt.length} tasks due today done</div>${bar(pcn)}</div>
+<div class="g g4">${[['Open tasks',open().length],['Due today',tt.filter(t=>t.status!='done').length],['Active projects',S.projects.filter(p=>p.status=='active').length],['Goals in progress',S.goals.filter(g=>(g.progress||0)<100).length]].map(s=>`<div class="card"><div class="mt">${s[0]}</div><div class="big">${s[1]}</div></div>`).join('')}</div>
+<div class="tb">${['task','project','goal','event','note'].map(k=>`<button class="btn" data-a="new" data-t="${k}">+ ${FD[k].t}</button>`).join('')}</div>
+<div class="g g2">${C('Today\u2019s tasks',tt.length?tt.map(trow).join(''):empty('Nothing due today.'))}${C('Upcoming events',ev.length?ev.slice(0,5).map(evrow).join(''):empty('No upcoming events.','event'))}</div>
+<div class="g g2">${C('Goals',S.goals.length?S.goals.slice(0,4).map(g=>`<div style="margin-bottom:12px"><div class="row" style="border:0;padding:0 0 4px"><span class="gr">${esc(g.title)}</span><b class="mt">${g.progress||0}%</b></div>${bar(g.progress||0)}</div>`).join(''):empty('No goals yet.','goal'))}${C('Active projects',S.projects.filter(p=>p.status=='active').length?S.projects.filter(p=>p.status=='active').slice(0,4).map(p=>`<div style="margin-bottom:12px"><div class="row" style="border:0;padding:0 0 4px"><span class="gr">${esc(p.name)}</span><b class="mt">${p.progress||0}%</b></div>${bar(p.progress||0)}</div>`).join(''):empty('No active projects.','project'))}</div>`},
+today(){const od=S.tasks.filter(t=>t.due&&t.due<TD&&t.status!='done'),tt=S.tasks.filter(t=>t.due==TD),ev=S.events.filter(e=>e.date==TD).sort((a,b)=>(a.time||'').localeCompare(b.time||'')),dn=tt.filter(t=>t.status=='done').length;
+return`<div class="g g2">${C('Tasks due today',(tt.length?tt.map(trow).join(''):empty('Nothing due today.','task'))+(tt.length?`<div style="margin-top:10px">${bar(Math.round(dn/tt.length*100))}</div>`:''))}${C('Events today',ev.length?ev.map(evrow).join(''):empty('No events today.','event'))}</div>${od.length?C('Overdue',od.map(trow).join('')):''}`},
+tasks(){return`<div class="tb">${[['open','Open'],['today','Today'],['up','Upcoming'],['over','Overdue'],['done','Completed']].map(a=>`<button class="btn tab ${V.tv==a[0]?'on':''}" data-a="tv" data-v="${a[0]}">${a[1]}</button>`).join('')}<input data-f="tq" value="${esc(V.tq)}" placeholder="Filter tasks" aria-label="Filter tasks"><button class="btn p" data-a="new" data-t="task">+ Task</button></div><div class="card" id="tl">${taskList()}</div>`},
+calendar(){const c=V.cal,d=new Date(c.getFullYear(),c.getMonth(),1),st=new Date(d);st.setDate(1-d.getDay());let h=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'].map(x=>`<div class="hd">${x}</div>`).join('');
+for(let i=0;i<42;i++){const x=new Date(st);x.setDate(st.getDate()+i);const k=f2(x),ev=S.events.filter(e=>e.date==k);h+=`<div class="cd ${x.getMonth()!=d.getMonth()?'oth':''} ${k==TD?'td':''}" data-a="day" data-d="${k}"><b>${x.getDate()}</b>${ev.slice(0,2).map(e=>`<span class="ch" data-a="edit" data-t="event" data-id="${e.id}">${esc(e.title)}</span>`).join('')}${ev.length>2?`<small>+${ev.length-2}</small>`:''}</div>`}
+return`<div class="tb"><button class="btn" data-a="cal" data-v="-1" aria-label="Previous month">Prev</button><button class="btn" data-a="cal" data-v="0">Today</button><button class="btn" data-a="cal" data-v="1" aria-label="Next month">Next</button><b>${d.toLocaleDateString(undefined,{month:'long',year:'numeric'})}</b><span class="sp"></span><button class="btn p" data-a="new" data-t="event">+ Event</button></div><div class="cal">${h}</div><p class="mt">Select a day to add an event. Select an event to edit or delete it.</p>`},
+projects(){return`<div class="tb"><button class="btn p" data-a="new" data-t="project">+ Project</button></div>`+(S.projects.length?`<div class="g g3">${S.projects.map(p=>C(esc(p.name),`<p class="mt">${esc(p.desc)}</p><span class="tag">${p.status}</span>${prog('project',p,'Progress')}`)).join('')}</div>`:empty('No projects yet.','project'))},
+goals(){return`<div class="tb"><button class="btn p" data-a="new" data-t="goal">+ Goal</button></div>`+(S.goals.length?`<div class="g g3">${S.goals.map(g=>C(esc(g.title),prog('goal',g,'Progress'))).join('')}</div>`:empty('No goals yet.','goal'))},
+notes(){const l=[...S.notes].sort((a,b)=>(b.pin=='yes')-(a.pin=='yes')||(b.ts||0)-(a.ts||0));return`<div class="tb"><button class="btn p" data-a="new" data-t="note">+ Note</button><span class="mt">Notes are available now. Whiteboards are not built yet.</span></div>`+(l.length?`<div class="g g3">${l.map(n=>C(esc(n.title)+(n.pin=='yes'?' (pinned)':''),`<p>${esc((n.body||'').slice(0,160))}</p><div class="tb" style="margin:0"><button class="btn" data-a="edit" data-t="note" data-id="${n.id}">Edit</button><button class="btn" data-a="del" data-t="note" data-id="${n.id}">Delete</button></div>`)).join('')}</div>`:empty('No notes yet.','note'))},
+analytics(){const a=S.tasks.length,d=a-open().length,wk=last7().reduce((s,x)=>s+x.n,0),avg=l=>l.length?Math.round(l.reduce((s,x)=>s+(x.progress||0),0)/l.length):0;
+return`<div class="g g4">${[['Completed, 7 days',wk],['Completion rate',(a?Math.round(d/a*100):0)+'%'],['Avg goal progress',avg(S.goals)+'%'],['Avg project progress',avg(S.projects)+'%']].map(s=>`<div class="card"><div class="mt">${s[0]}</div><div class="big">${s[1]}</div></div>`).join('')}</div>${C('Tasks completed per day',a?bars():empty('Complete a task to see activity.'))}<p class="mt">Completion rate is completed tasks divided by all tasks. Progress averages use each goal or project\u2019s saved percentage. All figures come from your own records.</p>`},
+jarvis(){return`<div class="card"><div class="row"><b class="gr">JARVIS</b><span class="tag">No AI provider connected</span><button class="btn" data-a="nc">Clear conversation</button></div><div style="min-height:220px">${S.chat.length?S.chat.map(m=>`<div class="ms ${m.r}">${esc(m.t)}</div>`).join(''):empty('Try /tasks, /calendar, \u201Ccreate task Finish report\u201D or \u201Ccreate goal Read more\u201D.')}</div><form id="jf" class="tb" style="margin:0"><input id="ji" style="flex:1" placeholder="Type a command or a slash command" aria-label="Message" autocomplete="off"><button class="btn p">Send</button></form></div>`},
+whiteboards(){const b=currentBoard();return`<div class="tb"><select id="wb-select" aria-label="Choose whiteboard">${S.whiteboards.map(x=>`<option value="${x.id}" ${x.id===b.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn" data-a="wb-new">+ New board</button><input id="wb-name" value="${esc(b.name)}" aria-label="Whiteboard name" style="max-width:200px"><button class="btn" data-a="wb-save-name">Rename</button><span class="mt">Saved on this device</span><span class="sp"></span><label style="margin:0;max-width:100px">Pen color<input id="wb-color" type="color" value="#65BDF5"></label><label style="margin:0;max-width:100px">Pen size<input id="wb-width" type="range" min="1" max="14" value="3"></label><button class="btn" data-a="wb-download">Download PNG</button><button class="btn" data-a="wb-clear">Clear</button></div><div class="card"><canvas id="wb-canvas" style="display:block;width:100%;height:420px;touch-action:none;border:1px solid var(--bd);border-radius:8px;background:var(--card)"></canvas></div><p class="mt">Draw with your finger, Apple Pencil, mouse, or trackpad. Your board is saved in this browser; cloud sync is not connected yet.</p>`},
+focus(){return`<div class="card" style="max-width:620px;margin:0 auto;text-align:center;padding:28px"><div class="mt">FOCUS SESSION</div><div id="focus-clock" style="font:500 clamp(64px,14vw,104px) 'IBM Plex Mono',monospace;line-height:1.2;margin:20px 0">25:00</div><div class="bar" style="height:8px;margin:0 0 16px"><i id="focus-progress" style="width:0%"></i></div><p id="focus-status" class="mt">Ready when you are</p><div class="tb" style="justify-content:center;margin:18px 0"><button class="btn tab on" data-a="focus-set" data-v="25">25 min</button><button class="btn tab" data-a="focus-set" data-v="50">50 min</button><button class="btn tab" data-a="focus-set" data-v="5">5 min break</button><button class="btn tab" data-a="focus-set" data-v="15">15 min break</button></div><div class="tb" style="justify-content:center"><button id="focus-toggle" class="btn p" data-a="focus-toggle">Start focus</button><button class="btn" data-a="focus-reset">Reset</button><button class="btn" data-a="notify-enable">Enable notifications</button></div><p class="mt" style="margin-top:18px">The timer runs in this open page. Keep DayFlow open during your session.</p></div>`},
+    settings(){return`<div class="g g2">${C('Appearance',`<div class="tb">${[['light','Light mode'],['dark','Dark mode'],['system','System']].map(x=>`<button class="btn tab ${(S.theme||'system')==x[0]?'on':''}" data-a="theme" data-v="${x[0]}">${x[1]}</button>`).join('')}</div><p class="mt">Font size</p><div class="tb">${[['0.92','Small'],['1','Default'],['1.12','Large']].map(x=>`<button class="btn tab ${String(S.fs||1)==x[0]?'on':''}" data-a="fs" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`)}${C('Profile',`<label>Display name<input data-f="name" value="${esc(S.name||'')}" maxlength="40"></label><p class="mt">Saved on this device only until accounts are connected.</p>`)}</div>${C('Your data',`<p class="mt">Everything is stored in this browser. Export a copy before clearing it.</p><div class="tb" style="margin:0"><button class="btn" data-a="export">Export data</button><button class="btn" data-a="reset">Clear all data</button></div>`)}`}};
+
+// Additional local-first features: Focus Mode and Whiteboards.
+// These work in this browser and are not yet synced to Supabase.
+const FOCUS={remaining:25*60,total:25*60,running:false,interval:null};
+const fmtTime=n=>String(Math.floor(n/60)).padStart(2,'0')+':'+String(n%60).padStart(2,'0');
+function focusPaint(){
+  const el=$('#focus-clock'); if(el)el.textContent=fmtTime(FOCUS.remaining);
+  const barEl=$('#focus-progress'); if(barEl)barEl.style.width=((FOCUS.total-FOCUS.remaining)/FOCUS.total*100)+'%';
+  const status=$('#focus-status'); if(status)status.textContent=FOCUS.running?'Focus session in progress':(FOCUS.remaining===0?'Session complete':'Ready when you are');
+  const btn=$('#focus-toggle'); if(btn)btn.textContent=FOCUS.running?'Pause':'Start focus';
+}
+function focusStop(){if(FOCUS.interval){clearInterval(FOCUS.interval);FOCUS.interval=null}FOCUS.running=false;focusPaint()}
+function focusStart(){
+  if(FOCUS.running)return;
+  if(FOCUS.remaining<=0)FOCUS.remaining=FOCUS.total;
+  FOCUS.running=true;focusPaint();
+  FOCUS.interval=setInterval(()=>{
+    if(FOCUS.remaining>0){FOCUS.remaining--;focusPaint()}
+    if(FOCUS.remaining<=0){
+      focusStop();toast('Focus session complete');
+      try{if('Notification' in window&&Notification.permission==='granted')new Notification('DayFlow',{body:'Your focus session is complete.'})}catch(e){}
+    }
+  },1000);
+}
+function focusSet(minutes){
+  focusStop();FOCUS.total=minutes*60;FOCUS.remaining=FOCUS.total;focusPaint();
+}
+function currentBoard(){
+  if(!Array.isArray(S.whiteboards))S.whiteboards=[];
+  if(!S.whiteboards.length)S.whiteboards.push({id:uid(),name:'My whiteboard',data:'',updated:Date.now()});
+  let b=S.whiteboards.find(x=>x.id===S.activeWhiteboardId);
+  if(!b){b=S.whiteboards[0];S.activeWhiteboardId=b.id}
+  return b;
+}
+function boardSetup(){
+  const canvas=$('#wb-canvas'); if(!canvas)return;
+  const board=currentBoard(),ctx=canvas.getContext('2d'); if(!ctx)return;
+  const dpr=Math.max(1,Math.min(2,window.devicePixelRatio||1));
+  const rect=canvas.getBoundingClientRect();
+  const w=Math.max(280,Math.floor(rect.width)),h=420;
+  canvas.width=w*dpr;canvas.height=h*dpr;ctx.scale(dpr,dpr);
+  ctx.fillStyle=document.documentElement.dataset.theme==='dark'?'#202020':'#FFFFFF';ctx.fillRect(0,0,w,h);
+  if(board.data){
+    const img=new Image();img.onload=()=>ctx.drawImage(img,0,0,w,h);img.src=board.data;
+  }
+  let drawing=false,last=null;
+  const pos=e=>{const r=canvas.getBoundingClientRect();return{x:e.clientX-r.left,y:e.clientY-r.top}};
+  const start=e=>{drawing=true;last=pos(e);canvas.setPointerCapture?.(e.pointerId)};
+  const move=e=>{if(!drawing)return;const p=pos(e);ctx.beginPath();ctx.moveTo(last.x,last.y);ctx.lineTo(p.x,p.y);ctx.strokeStyle=$('#wb-color')?.value||'#65BDF5';ctx.lineWidth=Number($('#wb-width')?.value||3);ctx.lineCap='round';ctx.lineJoin='round';ctx.stroke();last=p};
+  const end=()=>{if(!drawing)return;drawing=false;last=null;board.data=canvas.toDataURL('image/png');board.updated=Date.now();save()};
+  canvas.addEventListener('pointerdown',start);
+  canvas.addEventListener('pointermove',move);
+  canvas.addEventListener('pointerup',end);
+  canvas.addEventListener('pointercancel',end);
+  canvas.addEventListener('pointerleave',end);
+  canvas._cleanup=()=>{canvas.removeEventListener('pointerdown',start);canvas.removeEventListener('pointermove',move);canvas.removeEventListener('pointerup',end);canvas.removeEventListener('pointercancel',end);canvas.removeEventListener('pointerleave',end)};
+}
+
+function fail(e){return`<div class="card"><h3>This section could not load</h3><p class="mt">${esc(e&&e.message||e)}</p><div class="tb" style="margin:0"><button class="btn p" data-a="retry">Retry</button><button class="btn" data-a="reset">Clear saved data</button></div></div>`}
+function search(q){const m=s=>String(s||'').toLowerCase().includes(q),r=[];S.tasks.filter(t=>m(t.title+t.desc)).forEach(t=>r.push(['task',t.id,t.title]));S.projects.filter(p=>m(p.name+p.desc)).forEach(p=>r.push(['project',p.id,p.name]));S.goals.filter(g=>m(g.title)).forEach(g=>r.push(['goal',g.id,g.title]));S.notes.filter(n=>m(n.title+n.body)).forEach(n=>r.push(['note',n.id,n.title]));S.events.filter(e=>m(e.title)).forEach(e=>r.push(['event',e.id,e.title]));
+return C(r.length+' results',r.length?r.map(x=>`<div class="row" data-a="edit" data-t="${x[0]}" data-id="${x[1]}" style="cursor:pointer"><span class="tag">${x[0]}</span><span class="gr">${esc(x[2])}</span></div>`).join(''):empty('Nothing found.'))}
+function prefersDark(){try{return !!(window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)').matches)}catch(e){return false}}
+function applyPrefs(){const t=!S.theme||S.theme=='system'?(prefersDark()?'dark':'light'):S.theme;document.documentElement.dataset.theme=t;document.documentElement.style.setProperty('--fs',S.fs||1);document.body.classList.toggle('col',!!S.col)}
+// Some embedded iOS webviews support matchMedia but not addEventListener on MediaQueryList.
+// Keep this optional listener from stopping the entire app before its first render.
+try{const mq=window.matchMedia&&window.matchMedia('(prefers-color-scheme:dark)');if(mq){const onThemeChange=()=>{if(S.theme=='system')applyPrefs()};if(typeof mq.addEventListener=='function')mq.addEventListener('change',onThemeChange);else if(typeof mq.addListener=='function')mq.addListener(onThemeChange)}}catch(e){console.warn('System theme listener unavailable:',e)}
+function render(){const oldCanvas=$('#wb-canvas');if(oldCanvas&&oldCanvas._cleanup)oldCanvas._cleanup();const q=V.gq.trim().toLowerCase();
+try{$('#nav').innerHTML=N.map(n=>`<button class="nv ${V.p==n[0]&&!q?'on':''}" data-a="nav" data-p="${n[0]}" title="${n[1]}"><span class="ic">${ico(n[2])}</span><span class="lb">${n[1]}</span></button>`).join('');$('#pt').textContent=q?'Search':(N.find(n=>n[0]==V.p)||['','Settings'])[1];applyPrefs()}catch(e){}
+let html;try{html=q?search(q):P[V.p]()}catch(e){console.error(e);html=fail(e)}$('#main').innerHTML=html;if(V.p==='whiteboards')boardSetup();if(V.p==='focus')focusPaint();obr()}
+function openForm(t,id,pre={}){const D=FD[t],it=id?S[D.c].find(x=>x.id==id):{...DEF[t],...pre};if(!it)return;
+const fl=D.f.map(([k,l,ty,rq])=>{const v=it[k]??'',n=`name="${k}" ${rq?'required':''}`;let i;
+if(ty=='area')i=`<textarea ${n} rows="3">${esc(v)}</textarea>`;else if(ty=='proj')i=`<select ${n}><option value="">None</option>${S.projects.map(p=>`<option value="${p.id}" ${v==p.id?'selected':''}>${esc(p.name)}</option>`).join('')}</select>`;
+else if(Array.isArray(ty))i=`<select ${n}>${ty.map(o=>`<option ${v==o?'selected':''}>${o}</option>`).join('')}</select>`;else i=`<input type="${ty}" ${n} value="${esc(v)}">`;return`<label>${l}${i}</label>`}).join('');
+$('#md').innerHTML=`<form class="card" data-t="${t}" data-id="${id||''}">${mh((id?'Edit ':'New ')+D.t)}${fl}<div class="tb" style="margin:0"><button class="btn p">Save</button><button type="button" class="btn" data-a="close">Cancel</button></div></form>`;$('#md').className='on';const f=$('#md input,#md textarea');f&&f.focus()}
+const mh=t=>`<div class="mh tb"><h3 style="margin:0;flex:1;color:var(--tx);font-size:22px">${t}</h3><button type="button" class="ib" data-a="close" aria-label="Close">Close</button></div>`;
+const close=()=>{$('#md').className=''};
+function go(p){V.p=p;V.gq='';$('#gq').value='';render()}
+function jarvis(v){S.chat.push({r:'u',t:v});const map={tasks:'tasks',task:'tasks',calendar:'calendar',projects:'projects',goals:'goals',notes:'notes',analytics:'analytics',whiteboard:'whiteboards',whiteboards:'whiteboards',focus:'focus',jarvis:'jarvis',settings:'settings',today:'today',overview:'overview'};let out,m;
+if(m=v.trim().match(/^\/(\w+)/)||v.trim().match(/^(?:open|go to|take me to|show)(?: my| the)? (\w+)/i)){const k=m[1].toLowerCase();if(map[k]){go(map[k]);toast('Opened '+k);S.chat.pop();save();return}out=(k=='whiteboard'||k=='focus')?'Whiteboards and Focus Mode are not built yet.':'I do not recognise that command.'}
+else if(m=v.trim().match(/^(?:create|add)(?: a| the)? task(?: called| to)? (.+)$/i)){S.tasks.push({id:uid(),title:m[1],desc:'',priority:'medium',due:TD,status:'todo',project:''});out='Task created: '+m[1]}
+else if(m=v.trim().match(/^(?:create|add)(?: a| the)? goal(?: called| to)? (.+)$/i)){S.goals.push({id:uid(),title:m[1],desc:'',progress:0,deadline:''});out='Goal created: '+m[1]}
+else if(m=v.trim().match(/^(?:create|add)(?: a| the)? whiteboard(?: called| named)? (.+)$/i)){S.whiteboards.push({id:uid(),name:m[1],data:'',updated:Date.now()});out='Whiteboard created: '+m[1]}
+else out='No AI provider is connected yet, so I can only run slash commands and create tasks or goals. Connecting a model needs a server-side function.';
+S.chat.push({r:'a',t:out});save();render()}
+// Landing and onboarding
+const STEPS=4,ROLES=['Student','Worker','Business owner','Freelancer','Other'],HELP=['School','Work','Personal organization','Projects','Goals','Daily routines','Time management'];
+function grab(){document.querySelectorAll('#ob [name]').forEach(e=>{S.prof[e.name]=e.value})}
+function obr(){const o=$('#ob'),n=V.ob;if(n==null){o.className='';o.innerHTML='';return}o.className='on';const P0=S.prof;
+if(n=='land'){o.innerHTML=`<div class="lp"><nav class="lpn"><b class="lg">DAYFLOW</b><button class="btn" data-a="signin">Sign in</button></nav>
+<div class="hero"><h2>Your life is better in the flow.</h2><p class="sub">One intelligent workspace for your tasks, goals, projects, schedule, and everyday life.</p><button class="btn p cta" data-a="start">Welcome to DayFlow \u2192</button></div>
+<section><h3>What DayFlow is</h3><p class="sub">A personal workspace that keeps your responsibilities, plans and notes in one place, and starts empty so it is yours.</p></section>
+<section><div class="g g3">${[['Tasks and projects','Create, complete and organise tasks, and track project progress.'],['Calendar and Today','Plan your day from your own events and deadlines.'],['Goals','Set goals and update progress in steps of 1, 5, 10 or 20 percent.'],['Knowledge Hub','Keep notes and draw on a saved whiteboard.'],['JARVIS','Navigate with slash commands and create tasks by typing. A connected AI model is planned.']].map(f=>`<div class="card"><h3>${f[0]}</h3><p class="mt">${f[1]}</p></div>`).join('')}</div></section>
+<section><h3>Questions</h3><details><summary>Is my data private?</summary><p class="mt">Right now it is saved only in your browser. Accounts and cloud sync need a Supabase connection.</p></details><details><summary>Does JARVIS use AI?</summary><p class="mt">Not yet. It runs a small set of commands locally.</p></details><details><summary>What is not built yet?</summary><p class="mt">Cloud accounts, real AI, cross-device sync, advanced notifications, integrations, billing and Pro plans.</p></details></section>
+<section><button class="btn p cta" data-a="start">Welcome to DayFlow \u2192</button></section></div>`;return}
+const inp=(nm,l,ty,v,x='')=>`<label>${l}<input name="${nm}" type="${ty}" value="${esc(v)}" ${x}></label>`;
+const B=[['Create your profile','Sign-up with email is not connected yet. Your workspace is saved on this device.',inp('full','What is your name?','text',P0.full||'','maxlength="60"')+inp('pref','What should DayFlow call you?','text',S.name||'','maxlength="40"')],
+['What describes you?','Choose one.',`<div class="tb">${ROLES.map(r=>`<button class="btn tab ${P0.role==r?'on':''}" data-a="role" data-v="${r}">${r}</button>`).join('')}</div>`],
+['What should DayFlow help with?','Choose any that apply.',`<div class="tb">${HELP.map(r=>`<button class="btn tab ${(P0.help||[]).includes(r)?'on':''}" data-a="help" data-v="${r}">${r}</button>`).join('')}</div>`],
+['Preferences','All optional. Change them later in Settings.',`<div class="tb">${[['light','Light mode'],['dark','Dark mode'],['system','System']].map(x=>`<button class="btn tab ${(S.theme||'system')==x[0]?'on':''}" data-a="theme" data-v="${x[0]}">${x[1]}</button>`).join('')}</div>`+inp('wake','Usual wake-up time','time',P0.wake||'')+inp('bed','Usual bedtime','time',P0.bed||'')+inp('focus','Preferred focus session (minutes)','number',P0.focus||'','min="5" max="180"')]];
+const [h,s,b]=B[n];o.innerHTML=`<div class="wz"><p class="mt">Step ${n+1} of ${STEPS}</p>${bar((n+1)/STEPS*100|0)}<div class="card" style="margin-top:14px"><h2>${h}</h2><p class="mt">${s}</p>${b}<div class="tb" style="margin:16px 0 0">${n?`<button class="btn" data-a="back">Back</button>`:''}<button class="btn p" data-a="${n<STEPS-1?'next':'enter'}">${n<STEPS-1?'Continue':'Open my dashboard'}</button></div></div></div>`}
+// Events
+document.addEventListener('submit',e=>{e.preventDefault();const f=e.target;if(f.id=='jf'){const i=$('#ji'),v=i.value.trim();if(v){jarvis(v);const j=$('#ji');j&&j.focus()}return}
+const t=f.dataset.t,D=FD[t],id=f.dataset.id,o=Object.fromEntries(new FormData(f));
+for(const [k,,,rq] of D.f)if(rq&&!String(o[k]||'').trim())return toast('Fill in the required fields');
+if(t=='note')o.ts=Date.now();
+if(id)Object.assign(S[D.c].find(x=>x.id==id),o);else S[D.c].push({id:uid(),progress:0,status:t=='task'?'todo':undefined,...o});
+save();close();render();toast(D.t+' saved')});
+document.addEventListener('click',e=>{const el=e.target.closest('[data-a]');if(!el)return;const a=el.dataset.a,id=el.dataset.id,t=el.dataset.t,v=el.dataset.v;
+if(a=='nav')go(el.dataset.p);else if(a=='col'){S.col=S.col?0:1;save();render()}
+else if(a=='new')openForm(t,null);else if(a=='edit')openForm(t,id);else if(a=='day')openForm('event',null,{date:el.dataset.d});else if(a=='close')close();
+else if(a=='quick'){$('#md').innerHTML=`<div class="card">${mh('Create')}<div class="tb">${Object.keys(FD).map(k=>`<button class="btn" data-a="new" data-t="${k}">+ ${FD[k].t}</button>`).join('')}</div></div>`;$('#md').className='on'}
+else if(a=='del'){const c=FD[t].c;S[c]=S[c].filter(x=>x.id!=id);if(t=='project')S.tasks.forEach(k=>{if(k.project==id)k.project=''});save();render();toast(FD[t].t+' deleted')}
+else if(a=='tog'){const k=S.tasks.find(x=>x.id==id);if(!k)return;k.status=k.status=='done'?'todo':'done';k.doneOn=k.status=='done'?TD:undefined;save();render()}
+else if(a=='tv'){V.tv=v;render()}
+else if(a=='cal'){V.cal=v=='0'?new Date():new Date(V.cal.getFullYear(),V.cal.getMonth()+ +v,1);render()}
+else if(a=='pg'){const x=S[FD[t].c].find(z=>z.id==id);if(!x)return;x.progress=Math.max(0,Math.min(100,(x.progress||0)+ +v));save();render()}
+else if(a=='nc'){S.chat=[];save();render()}
+else if(a=='focus-toggle'){FOCUS.running?focusStop():focusStart()}
+else if(a=='focus-reset'){focusStop();FOCUS.remaining=FOCUS.total;focusPaint()}
+else if(a=='notify-enable'){if(!('Notification' in window)){toast('Notifications are not supported in this browser')}else{Notification.requestPermission().then(p=>toast(p==='granted'?'Notifications enabled':'Notifications not enabled'))}}
+else if(a=='focus-set'){focusSet(+v);render()}
+else if(a=='wb-clear'){const c=$('#wb-canvas');if(c){const x=c.getContext('2d');x.fillStyle=document.documentElement.dataset.theme==='dark'?'#202020':'#FFFFFF';x.fillRect(0,0,c.width,c.height);const b=currentBoard();b.data=c.toDataURL('image/png');b.updated=Date.now();save();toast('Whiteboard cleared')}}
+else if(a=='wb-new'){const b={id:uid(),name:'New whiteboard',data:'',updated:Date.now()};S.whiteboards.push(b);S.activeWhiteboardId=b.id;save();render();toast('Whiteboard created')}
+else if(a=='wb-save-name'){const b=currentBoard();b.name=($('#wb-name')?.value||'My whiteboard').trim()||'My whiteboard';b.updated=Date.now();save();render();toast('Whiteboard renamed')}
+else if(a=='wb-download'){const c=$('#wb-canvas');if(c){const a=document.createElement('a');a.href=c.toDataURL('image/png');a.download='dayflow-whiteboard.png';a.click()}}
+else if(a=='theme'){S.theme=v;save();applyPrefs();V.ob!=null?obr():render()}else if(a=='fs'){S.fs=+v;save();render()}
+else if(a=='retry')render();
+else if(a=='export'){const b=new Blob([JSON.stringify(S,null,2)],{type:'application/json'}),l=document.createElement('a');l.href=URL.createObjectURL(b);l.download='dayflow-export.json';l.click()}
+else if(a=='reset'){$('#md').innerHTML=`<div class="card">${mh('Clear all data?')}<p>This removes every task, project, goal, event, note and your profile from this browser.</p><div class="tb" style="margin:0"><button class="btn p" data-a="reset2">Clear</button><button class="btn" data-a="close">Cancel</button></div></div>`;$('#md').className='on'}
+else if(a=='reset2'){try{localStorage.removeItem(K)}catch(x){}S=load();V.ob='land';V.p='overview';close();render();toast('Data cleared')}
+else if(a=='start'){close();V.ob=S.step|0;obr()}
+else if(a=='signin'){$('#md').innerHTML=`<div class="card">${mh('Sign in')}<p>Accounts are not connected yet, so there is nothing to sign in to. Your workspace is stored on this device.</p><button class="btn p" data-a="${S.ob?'enter':'start'}">Continue with this device</button></div>`;$('#md').className='on'}
+else if(a=='next'){grab();if(V.ob==0)S.name=((S.prof.pref||'').trim()||(S.prof.full||'').trim().split(' ')[0]||'').slice(0,40);V.ob++;S.step=V.ob;save();obr()}
+else if(a=='back'){grab();V.ob--;obr()}
+else if(a=='enter'){grab();S.ob=1;save();close();V.ob=null;V.p='overview';render()}
+else if(a=='role'){grab();S.prof.role=v;save();obr()}
+else if(a=='help'){grab();const h=S.prof.help||[];S.prof.help=h.includes(v)?h.filter(x=>x!=v):[...h,v];save();obr()}});
+document.addEventListener('input',e=>{const f=e.target.dataset.f;if(f=='name'){S.name=e.target.value.trim().slice(0,40);save()}else if(f=='tq'){V.tq=e.target.value;$('#tl').innerHTML=taskList()}else if(e.target.id=='gq'){V.gq=e.target.value;render()}});
+document.addEventListener('change',e=>{if(e.target.id==='wb-select'){S.activeWhiteboardId=e.target.value;save();render()}});
+document.addEventListener('keydown',e=>{if(e.key=='Escape')close();if(((e.ctrlKey||e.metaKey)&&e.key.toLowerCase()=='k')||(e.key=='/'&&!/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))){e.preventDefault();V.ob==null&&$('#gq').focus()}});
+$('#md').addEventListener('mousedown',e=>{if(e.target===$('#md'))close()});
+window.addEventListener('error',e=>{const m=$('#main');if(m&&!m.innerHTML.trim())m.innerHTML=fail(e.error||e.message)});
+$('#sti').innerHTML=ico('st');$('[data-a=col]').innerHTML=ico('cl');
+try{render()}catch(e){console.error('DayFlow startup failed:',e);$('#pt').textContent='DayFlow';$('#nav').innerHTML='<div class="mt" style="padding:10px">Navigation could not load.</div>';$('#main').innerHTML=fail(e)}
+</script></body></html>
